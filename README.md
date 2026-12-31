@@ -17,7 +17,7 @@ Per-provider OpenAI Codex / Responses `service_tier` (`/fast`) extension for Pi.
 ```bash
 pi install npm:@astrosheep/pi-fast
 # or
-pi install git:github.com/astrosheep-zero/pi-fast@v0.1.0
+pi install git:github.com/astrosheep-zero/pi-fast@v0.1.1
 ```
 
 ## Configuration (`~/.pi/agent/settings.json`)
@@ -35,8 +35,6 @@ pi install git:github.com/astrosheep-zero/pi-fast@v0.1.0
 }
 ```
 
-Legacy `serviceTier.providers.<id>` is also supported; `providers.<id>.serviceTier` takes precedence.
-
 Per-provider options:
 - `default`: optional default tier (`"off"`, `"fast"`, `"priority"`, `"ultrafast"`, `"flex"`)
 - `catalog`: probe `/models?client_version=...` for advertised `service_tiers` (default `true`)
@@ -48,6 +46,6 @@ Per-provider options:
 1. Session `/fast` override (per provider, persisted in session branch)
 2. CLI flag `--default-service-tier` / `--DEFAULT_SERVICE_TIER`
 3. Environment variable `DEFAULT_SERVICE_TIER`
-4. `settings.json` `providers.<provider>.serviceTier.default` (or legacy `serviceTier.providers.<provider>.default`)
+4. `settings.json` `providers.<provider>.serviceTier.default`
 5. `settings.json` `serviceTier.default`
 6. `"off"` (standard)

@@ -101,7 +101,7 @@ test("Pi adapter wires flags, statusline, NO_COLOR, session persistence, and mes
   const ccAnt = makeModel("cc-ant", "claude-opus-5-6", "anthropic-messages");
 
   const h = createHarness({
-    settings: { serviceTier: { providers: { "codex-for": { catalog: false } } } },
+    settings: { providers: { "codex-for": { serviceTier: { catalog: false } } } },
     flags: { DEFAULT_SERVICE_TIER: "fast" },
     initialModel: codexFor,
     models: [codexFor, ccAnt],
@@ -154,7 +154,7 @@ test("Pi adapter wires flags, statusline, NO_COLOR, session persistence, and mes
 test("Pi adapter respects env DEFAULT_SERVICE_TIER, session resume override, and NO_COLOR", async () => {
   const codex = makeModel("openai-codex", "gpt-6.1-sol", "openai-codex-responses");
   const h = createHarness({
-    settings: { serviceTier: { providers: { "openai-codex": { catalog: false } } } },
+    settings: { providers: { "openai-codex": { serviceTier: { catalog: false } } } },
     env: { DEFAULT_SERVICE_TIER: "fast", NO_COLOR: "1" },
     initialModel: codex,
     initialBranch: [{ type: "custom", customType: STATE_ENTRY_TYPE, data: { overrides: { "openai-codex": "off" } } }],

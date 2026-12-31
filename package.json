@@ -1,6 +1,6 @@
 {
   "name": "@astrosheep/pi-fast",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Per-provider service_tier (/fast) toggle, Codex catalog probing, statusline, DEFAULT_SERVICE_TIER override, and accurate tier pricing for Pi",
   "license": "MIT",
   "publishConfig": {

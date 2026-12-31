@@ -88,23 +88,19 @@ test("recalculateUsageCost scales long-context tiers accurately and never double
   assert.equal(getServiceTierMultiplier("gpt-6.2-sol", "priority", { priority: 1.5 }), 1.5);
 });
 
-test("resolveEffectiveTier enforces strict precedence and provider opt-in (including unified providers.<id>.serviceTier)", () => {
+test("resolveEffectiveTier enforces strict precedence and provider opt-in via providers.<id>.serviceTier", () => {
   const settings = parseServiceTierSettings({
     serviceTier: {
       default: "flex",
-      providers: {
-        legacy: true,
-      },
     },
     providers: {
       "openai-codex": { serviceTier: true },
       "codex-for": { serviceTier: { default: "fast", catalog: true } },
       disabled: { serviceTier: false },
-      legacy: { serviceTier: false },
     },
   });
 
-  assert.equal(settings.providers.legacy, undefined);
+  assert.equal(settings.providers.disabled, undefined);
 
   assert.equal(
     resolveEffectiveTier({

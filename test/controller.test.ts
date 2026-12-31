@@ -42,7 +42,7 @@ test("ServiceTierController correlates in-flight payload/echo atomically and rew
   const codexFor = makeModel("codex-for", "gpt-6.2-sol");
   const ccAnt = makeModel("cc-ant", "claude-opus-5-6", "anthropic-messages");
   const controller = new ServiceTierController({
-    settings: parseServiceTierSettings({ serviceTier: { providers: { "codex-for": { catalog: false } } } }),
+    settings: parseServiceTierSettings({ providers: { "codex-for": { serviceTier: { catalog: false } } } }),
     getFlagRaw: () => "fast",
   });
 
@@ -78,7 +78,7 @@ test("ServiceTierController correlates in-flight payload/echo atomically and rew
 test("ServiceTierController /fast command enforces probed catalog capabilities and reports unavailable status truthfully", async () => {
   const codexFor = makeModel("codex-for", "gpt-6.2-sol");
   const controller = new ServiceTierController({
-    settings: parseServiceTierSettings({ serviceTier: { providers: { "codex-for": { catalog: true } } } }),
+    settings: parseServiceTierSettings({ providers: { "codex-for": { serviceTier: { catalog: true } } } }),
     fetcher: (async () =>
       new Response(
         JSON.stringify({
@@ -109,7 +109,7 @@ test("ServiceTierController /fast command enforces probed catalog capabilities a
 
   // Unavailable catalog reports "unavailable" instead of "unprobed"
   const offline = new ServiceTierController({
-    settings: parseServiceTierSettings({ serviceTier: { providers: { "codex-for": { catalog: true } } } }),
+    settings: parseServiceTierSettings({ providers: { "codex-for": { serviceTier: { catalog: true } } } }),
     fetcher: (async () => new Response("down", { status: 503 })) as typeof fetch,
   });
   const offlineStatus = await offline.executeCommand("status", codexFor, async () => ({ apiKey: "sk-test" }));

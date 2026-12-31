@@ -235,7 +235,7 @@ export class ServiceTierController {
     if (!providerConfig) {
       return {
         level: "warning",
-        message: `Provider "${model.provider}" is not enabled in settings.json (serviceTier.providers).`,
+        message: `Provider "${model.provider}" is not enabled in settings.json (providers.<id>.serviceTier).`,
       };
     }
 

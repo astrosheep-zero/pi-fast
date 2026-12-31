@@ -67,8 +67,8 @@ function parseProviderConfig(raw: unknown): ProviderServiceTierConfig | undefine
 
 /**
  * Parse serviceTier settings from global Pi settings.json.
- * Reads legacy `serviceTier.providers.<id>` first, then overlays unified `providers.<id>.serviceTier`
- * (allowing `providers.<id>.serviceTier: false` to explicitly disable a provider).
+ * Per-provider config lives under `providers.<id>.serviceTier`;
+ * optional global default lives under `serviceTier.default`.
  */
 export function parseServiceTierSettings(raw: unknown): ServiceTierSettings {
   const settings: ServiceTierSettings = { providers: {} };
@@ -78,22 +78,11 @@ export function parseServiceTierSettings(raw: unknown): ServiceTierSettings {
   if (section) {
     const globalDefault = normalizeTierInput(section.default);
     if (globalDefault !== undefined) settings.default = globalDefault;
-
-    if (isRecord(section.providers)) {
-      for (const [providerId, rawConfig] of Object.entries(section.providers)) {
-        const parsed = parseProviderConfig(rawConfig);
-        if (parsed) settings.providers[providerId] = parsed;
-      }
-    }
   }
 
   if (isRecord(raw.providers)) {
     for (const [providerId, providerNode] of Object.entries(raw.providers)) {
       if (!isRecord(providerNode) || providerNode.serviceTier === undefined) continue;
-      if (providerNode.serviceTier === false) {
-        delete settings.providers[providerId];
-        continue;
-      }
       const parsed = parseProviderConfig(providerNode.serviceTier);
       if (parsed) settings.providers[providerId] = parsed;
     }
